@@ -1,5 +1,33 @@
-
 # 🚇 AI-Based Metro Crowd Monitoring System
+
+`PYTHON` · `OPENCV` · `EMBEDDED-SYSTEMS`
+
+YOLO person detection with serial output and an I2C LCD endpoint.
+
+## How it works
+
+Python loads yolo11n.pt using Ultralytics and uses OpenCV and pySerial. The configured serial endpoint is /dev/serial0 at 115200 baud. The display source uses Arduino Wire and LiquidCrystal_I2C.
+
+**Camera → Detection → Serial LCD**
+
+[Start with the source](obj_detect.py) · [Related implementation](lcd.c)
+
+## Suggested validation
+
+Replay a fixed clip with known counts, capture serial messages and verify LCD updates when the count drops from two digits to one.
+
+## Review note
+
+The .c extension obscures Arduino C++ dependencies. Document the sketch build and pin package versions before distributing the demo.
+
+---
+
+[Gagandeep L S](https://github.com/Gagandeep-25) · [Project files](https://github.com/Gagandeep-25/AI-Based-Smart-Metro-Crowd-Monitoring-System)
+
+---
+
+<details>
+<summary>Original project notes and supporting material</summary>
 
 An AI-powered crowd monitoring system that detects and estimates passenger occupancy inside metro compartments using CCTV footage and displays real-time crowd information at the upcoming metro station.
 
@@ -499,3 +527,5 @@ This information helps passengers make informed boarding decisions and can contr
 This repository contains an academic prototype intended for learning and demonstration purposes.
 
 The prototype is not certified for operational deployment in public transportation systems. Real-world implementation requires extensive testing, privacy and security safeguards, hardware reliability validation, and integration with approved metro infrastructure.
+
+</details>
